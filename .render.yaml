@@ -1,7 +1,0 @@
-services:
-  - type: web
-    name: egchat-backend
-    runtime: node
-    buildCommand: npm install
-    startCommand: node index.js
-    healthCheckPath: /health
