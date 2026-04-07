@@ -1,0 +1,54 @@
+# EGCHAT Backend API
+
+Backend API para EGCHAT construido con Go y Gin framework.
+
+## 🚀 Despliegue en Render
+
+Este es un proyecto **Go** que requiere:
+
+- **Runtime:** Go 1.21+
+- **Build Command:** `go build -ldflags="-s -w" -o bin/app .`
+- **Start Command:** `./bin/app`
+- **Port:** 8080
+
+## 📋 Endpoints Disponibles
+
+### Authentication
+- `POST /api/auth/register` - Registro de usuarios
+- `POST /api/auth/login` - Login de usuarios
+- `GET /api/auth/me` - Obtener perfil
+- `POST /api/auth/logout` - Cerrar sesión
+
+### Wallet
+- `GET /api/wallet/balance` - Consultar saldo
+- `GET /api/wallet/transactions` - Historial
+- `POST /api/wallet/deposit` - Depositar
+- `POST /api/wallet/withdraw` - Retirar
+- `POST /api/wallet/transfer` - Transferir
+- `POST /api/wallet/recharge-code` - Usar código
+
+### LIA-25 Assistant
+- `POST /api/lia/chat` - Chat con asistente
+
+### User Management
+- `GET /api/user/profile` - Ver perfil
+- `PUT /api/user/profile` - Actualizar perfil
+- `POST /api/user/change-password` - Cambiar contraseña
+
+### System
+- `GET /` - Mensaje de bienvenida
+- `GET /health` - Health check
+- `GET /debug` - Información de depuración
+
+## 🔧 Variables de Entorno
+```
+SUPABASE_URL=your_supabase_url
+SUPABASE_SERVICE_KEY=your_service_key
+JWT_SECRET=your_jwt_secret
+PORT=8080
+```
+
+## 📦 Dependencias
+- `github.com/gin-gonic/gin` - Framework web
+- `github.com/joho/godotenv` - Variables de entorno
+- `golang.org/x/crypto` - bcrypt para contraseñas

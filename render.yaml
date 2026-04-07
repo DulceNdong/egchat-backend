@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: egchat-backend
+    env: go
+    buildCommand: go build -ldflags="-s -w" -o bin/app .
+    startCommand: ./bin/app
+    healthCheckPath: /health
+    envVars:
+      - key: GO_VERSION
+        value: "1.21"
+      - key: PORT
+        value: "8080"
