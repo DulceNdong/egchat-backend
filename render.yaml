@@ -1,8 +1,10 @@
 services:
   - type: web
     name: egchat-backend
-    runtime: node
-    buildCommand: npm install
-    startCommand: node index.js
+    runtime: go
+    buildCommand: go build -ldflags="-s -w" -o bin/app .
+    startCommand: ./bin/app
     healthCheckPath: /health
-    env: node
+    envVars:
+      - key: GO_VERSION
+        value: "1.21"

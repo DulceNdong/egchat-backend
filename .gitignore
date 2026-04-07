@@ -1,3 +1,33 @@
-node_modules/
+# Go binaries
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+*.test
+*.out
+
+# Go modules
+vendor/
+go.work
+
+# Environment
 .env
+.env.local
+.env.*.local
+
+# Logs
 *.log
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Legacy Node.js (remove if not needed)
+node_modules/
